@@ -159,6 +159,79 @@ customCSS: |
     color: #2563eb;
   }
 
+  /* Safety net for the light theme: never leave white text sitting on the
+     white canvas. White text is allowed only inside the blue selected/action
+     surfaces defined below. Everything else falls back to dark gray. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  label,
+  p,
+  li,
+  dt,
+  dd,
+  th,
+  td,
+  [class~="text-white"]:not(.xterm):not(.xterm *),
+  [class*="text-white/"]:not(.xterm):not(.xterm *),
+  [class~="text-background"]:not(.xterm):not(.xterm *),
+  [class*="text-background/"]:not(.xterm):not(.xterm *),
+  [class~="text-primary-foreground"]:not(.xterm):not(.xterm *),
+  [class*="text-primary-foreground/"]:not(.xterm):not(.xterm *) {
+    color: #374151 !important;
+  }
+
+  [class~="text-muted-foreground"],
+  [class*="text-muted-foreground/"],
+  [class~="text-neutral-50"],
+  [class~="text-zinc-50"],
+  [class~="text-slate-50"],
+  [class~="text-stone-50"],
+  [class~="text-gray-50"] {
+    color: #6b7280 !important;
+  }
+
+  svg[class~="text-white"]:not(.xterm *),
+  [class~="text-white"] svg:not(.xterm *),
+  [class*="text-white/"] svg:not(.xterm *) {
+    color: #6b7280 !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
+  }
+
+  /* Blue surfaces are the only places where white type is intentional. Use
+     medium/dark blue tokens only; pale blue tags/chips still get gray text. */
+  [class~="bg-primary"],
+  [class~="bg-blue-500"],
+  [class~="bg-blue-600"],
+  [class~="bg-blue-700"],
+  [class~="bg-blue-800"],
+  [class~="bg-blue-900"],
+  [style*="background: #2563eb"],
+  [style*="background-color: #2563eb"],
+  [style*="background: rgb(37, 99, 235)"],
+  [style*="background-color: rgb(37, 99, 235)"] {
+    color: #ffffff !important;
+  }
+
+  [class~="bg-primary"] *,
+  [class~="bg-blue-500"] *,
+  [class~="bg-blue-600"] *,
+  [class~="bg-blue-700"] *,
+  [class~="bg-blue-800"] *,
+  [class~="bg-blue-900"] *,
+  [style*="background: #2563eb"] *,
+  [style*="background-color: #2563eb"] *,
+  [style*="background: rgb(37, 99, 235)"] *,
+  [style*="background-color: rgb(37, 99, 235)"] * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+
   /* Solid/action buttons: the default design-system primary button uses an
      exact bg-midground token. Do NOT match bg-midground/15, because those are
      unselected filter chips on pages like Logs. Selected/current buttons are
