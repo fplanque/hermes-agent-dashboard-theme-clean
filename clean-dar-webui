@@ -1,0 +1,379 @@
+name: dark-webui
+label: Dark WebUI
+description: Dark web-app theme with near-black canvas, light text, blue accents, normal-case sans-serif typography, and wrapping Kanban columns.
+
+palette:
+  background:
+    hex: "#0f1117"
+    alpha: 1.0
+  midground:
+    hex: "#f9fafb"
+    alpha: 1.0
+  foreground:
+    hex: "#3b82f6"
+    alpha: 0.0
+  warmGlow: "rgba(0, 0, 0, 0)"
+  noiseOpacity: 0
+
+typography:
+  fontSans: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  fontMono: 'ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace'
+  fontDisplay: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  baseSize: "18px"
+  lineHeight: "1.55"
+  letterSpacing: "0"
+
+layout:
+  radius: "0.5rem"
+  density: compact
+
+assets:
+  bg: "none"
+
+colorOverrides:
+  card: "#1a1d27"
+  cardForeground: "#f1f2f6"
+  popover: "#1a1d27"
+  popoverForeground: "#f1f2f6"
+  primary: "#3b82f6"
+  primaryForeground: "#ffffff"
+  secondary: "#1e2130"
+  secondaryForeground: "#f1f2f6"
+  muted: "#1e2130"
+  mutedForeground: "#8b909e"
+  accent: "#1e3a5f"
+  accentForeground: "#93c5fd"
+  border: "#2a2d3e"
+  input: "#2a2d3e"
+  ring: "#3b82f6"
+
+componentStyles:
+  card:
+    background: "#1a1d27"
+    boxShadow: "0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5)"
+  header:
+    background: "#0f1117"
+    borderBottom: "1px solid #2a2d3e"
+  backdrop:
+    background: "#0f1117"
+    fillerOpacity: "0"
+    fillerBlendMode: "normal"
+    backgroundSize: "auto"
+    backgroundPosition: "center"
+
+customCSS: |
+  /* Dark application canvas: remove branded backdrop, glow, gradients, grain, and filler image. */
+  :root {
+    --background: #0f1117 !important;
+    --background-base: #0f1117 !important;
+    --midground: #f9fafb !important;
+    --midground-base: #f9fafb !important;
+    --foreground: #f1f2f6 !important;
+    --foreground-base: #f1f2f6 !important;
+    --color-foreground: #f1f2f6 !important;
+    --color-card: #1a1d27 !important;
+    --color-card-foreground: #f1f2f6 !important;
+    --color-popover: #1a1d27 !important;
+    --color-popover-foreground: #f1f2f6 !important;
+    --color-primary: #3b82f6 !important;
+    --color-primary-foreground: #ffffff !important;
+    --color-accent: #1e3a5f !important;
+    --color-accent-foreground: #93c5fd !important;
+    --color-ring: #3b82f6 !important;
+    --warm-glow: rgba(0, 0, 0, 0) !important;
+    --noise-opacity-mul: 0 !important;
+    --theme-asset-bg: none !important;
+    --component-backdrop-filler-opacity: 0 !important;
+    --component-backdrop-filler-blend-mode: normal !important;
+  }
+
+  html,
+  body,
+  #root,
+  #root > div {
+    background: #0f1117 !important;
+    background-color: #0f1117 !important;
+    background-image: none !important;
+    color: #f1f2f6 !important;
+  }
+
+  /* Override any bg-black or bg-white classes at the root for the dark canvas. */
+  #root > div.bg-black,
+  #root > div[class*="bg-black"],
+  #root > div.bg-white,
+  #root > div[class*="bg-white"] {
+    background: #0f1117 !important;
+    background-color: #0f1117 !important;
+    color: #f1f2f6 !important;
+  }
+
+  body::before,
+  body::after,
+  #root::before,
+  #root::after {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide only the dashboard's non-interactive fixed backdrop layers. */
+  .pointer-events-none.fixed.inset-0[aria-hidden="true"] {
+    display: none !important;
+    opacity: 0 !important;
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  .theme-default-filler,
+  img.theme-default-filler {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Force normal sans-serif UI fonts. */
+  *:not(code):not(kbd):not(pre):not(samp):not(.font-mono):not(.font-mono-ui):not(.xterm *):not(.xterm) {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono,
+  .font-mono-ui {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace !important;
+  }
+
+  /* Disable all-caps and wide tracking. */
+  .uppercase,
+  [class*="uppercase"],
+  [class*="tracking-"] {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+
+  /* Keep links a readable blue on the dark canvas. */
+  a {
+    color: #60a5fa;
+  }
+
+  /* Dark theme text safety net: never leave dark-on-dark.
+     All general text defaults to light gray. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  label,
+  p,
+  li,
+  dt,
+  dd,
+  th,
+  td,
+  [class~="text-white"]:not(.xterm):not(.xterm *),
+  [class*="text-white/"]:not(.xterm):not(.xterm *),
+  [class~="text-background"]:not(.xterm):not(.xterm *),
+  [class*="text-background/"]:not(.xterm):not(.xterm *),
+  [class~="text-primary-foreground"]:not(.xterm):not(.xterm *) {
+    color: #f1f2f6 !important;
+  }
+
+  [class~="text-muted-foreground"],
+  [class*="text-muted-foreground/"],
+  [class~="text-neutral-50"],
+  [class~="text-zinc-50"],
+  [class~="text-slate-50"],
+  [class~="text-stone-50"],
+  [class~="text-gray-50"] {
+    color: #8b909e !important;
+  }
+
+  svg[class~="text-white"]:not(.xterm *),
+  [class~="text-white"] svg:not(.xterm *),
+  [class*="text-white/"] svg:not(.xterm *) {
+    color: #8b909e !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
+  }
+
+  /* Blue surfaces remain the only place where white type is intentional. */
+  [class~="bg-primary"],
+  [class~="bg-blue-500"],
+  [class~="bg-blue-600"],
+  [class~="bg-blue-700"],
+  [class~="bg-blue-800"],
+  [class~="bg-blue-900"],
+  [style*="background: #3b82f6"],
+  [style*="background-color: #3b82f6"],
+  [style*="background: rgb(59, 130, 246)"],
+  [style*="background-color: rgb(59, 130, 246)"] {
+    color: #ffffff !important;
+  }
+
+  [class~="bg-primary"] *,
+  [class~="bg-blue-500"] *,
+  [class~="bg-blue-600"] *,
+  [class~="bg-blue-700"] *,
+  [class~="bg-blue-800"] *,
+  [class~="bg-blue-900"] *,
+  [style*="background: #3b82f6"] *,
+  [style*="background-color: #3b82f6"] *,
+  [style*="background: rgb(59, 130, 246)"] *,
+  [style*="background-color: rgb(59, 130, 246)"] * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+
+  /* Solid/action buttons: map the light-theme bg-midground (black) buttons
+     to the dark-theme primary blue. */
+  button[class~="bg-black"]:not(.fixed),
+  button[class~="bg-midground"]:not(.fixed),
+  button[class~="bg-foreground"]:not(.fixed),
+  button[class~="bg-current"]:not(.fixed),
+  button[class~="bg-white"]:not(.fixed),
+  [role="button"][class~="bg-black"]:not(.fixed),
+  [role="button"][class~="bg-midground"]:not(.fixed),
+  [role="button"][class~="bg-foreground"]:not(.fixed),
+  [role="button"][class~="bg-current"]:not(.fixed),
+  [role="button"][class~="bg-white"]:not(.fixed),
+  input[type="button"][class~="bg-midground"],
+  input[type="submit"][class~="bg-midground"],
+  button[style*="background: black"]:not(.fixed),
+  button[style*="background-color: black"]:not(.fixed),
+  button[style*="background: #000"]:not(.fixed),
+  button[style*="background-color: #000"]:not(.fixed),
+  button[aria-current="page"],
+  button[aria-selected="true"],
+  button[aria-pressed="true"],
+  button[data-state="active"],
+  button[data-active="true"],
+  [role="button"][aria-current="page"],
+  [role="button"][aria-selected="true"],
+  [role="button"][aria-pressed="true"],
+  [role="button"][data-state="active"],
+  [role="button"][data-active="true"] {
+    background: #3b82f6 !important;
+    background-color: #3b82f6 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+  }
+
+  button[class~="bg-black"]:not(.fixed) *,
+  button[class~="bg-midground"]:not(.fixed) *,
+  button[class~="bg-foreground"]:not(.fixed) *,
+  button[class~="bg-current"]:not(.fixed) *,
+  button[class~="bg-white"]:not(.fixed) *,
+  [role="button"][class~="bg-black"]:not(.fixed) *,
+  [role="button"][class~="bg-midground"]:not(.fixed) *,
+  [role="button"][class~="bg-foreground"]:not(.fixed) *,
+  [role="button"][class~="bg-current"]:not(.fixed) *,
+  [role="button"][class~="bg-white"]:not(.fixed) *,
+  button[aria-current="page"] *,
+  button[aria-selected="true"] *,
+  button[aria-pressed="true"] *,
+  button[data-state="active"] *,
+  button[data-active="true"] *,
+  [role="button"][aria-current="page"] *,
+  [role="button"][aria-selected="true"] *,
+  [role="button"][aria-pressed="true"] *,
+  [role="button"][data-state="active"] *,
+  [role="button"][data-active="true"] * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+
+  /* Sidebar navigation: unselected options get light text on the dark canvas.
+     Selected option: white text on a rounded blue rectangle. */
+  #app-sidebar nav a,
+  #app-sidebar nav a.opacity-60,
+  #app-sidebar nav a[class*="opacity-"] {
+    opacity: 1 !important;
+    color: #d1d5e0 !important;
+    border-radius: 0.5rem !important;
+    margin: 0.1rem 0.5rem !important;
+  }
+
+  #app-sidebar nav a svg,
+  #app-sidebar nav a span {
+    color: inherit !important;
+  }
+
+  #app-sidebar nav a[aria-current="page"] {
+    background: #3b82f6 !important;
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+  }
+
+  #app-sidebar nav a[aria-current="page"] svg,
+  #app-sidebar nav a[aria-current="page"] span {
+    color: #ffffff !important;
+  }
+
+  #app-sidebar nav a[aria-current="page"] > span[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* Sidebar/navigation: make all options easier to read. */
+  #app-sidebar nav a,
+  #app-sidebar nav a span,
+  #app-sidebar [role="group"] a,
+  #app-sidebar [role="group"] a span,
+  #app-sidebar li [role="button"],
+  #app-sidebar li [role="button"] span,
+  #app-sidebar li button,
+  #app-sidebar li button span {
+    font-size: 1rem !important;
+    line-height: 1.35 !important;
+  }
+
+  #app-sidebar nav a,
+  #app-sidebar li [role="button"],
+  #app-sidebar li button {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  #app-sidebar nav svg,
+  #app-sidebar li svg {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+
+  #app-sidebar [id="hermes-sidebar-plugin-nav-heading"],
+  #app-sidebar > div > span,
+  #app-sidebar [class*="text-[0.6rem]"] {
+    font-size: 0.85rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Kanban: wrap columns instead of one horizontally-scrolled/cropped row. */
+  .hermes-kanban-columns {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    overflow-x: visible !important;
+    scrollbar-width: auto !important;
+    gap: 0.75rem !important;
+  }
+
+  .hermes-kanban-column {
+    flex: 1 1 280px !important;
+    min-width: 260px !important;
+    max-width: 420px !important;
+    max-height: none !important;
+  }
+
+  @media (max-width: 720px) {
+    .hermes-kanban-column {
+      flex-basis: 100% !important;
+      max-width: none !important;
+    }
+  }
